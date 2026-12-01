@@ -10,9 +10,13 @@ The files in this repo are byte-identical to the source verified on BscScan and 
 |---|---|---|
 | dotBots (ERC-721) | 0x4123F0f5ca048780C0c91aBC0c7ac12c77a0bF69 | src/DotBots.sol |
 | dotBots Market v2 | 0x8F9ca488C7684CDc96D8499ca73479Dd72EA9Ac3 | contracts/DotBotsMarketV2.sol |
+| dotBots Items v1.5 (ERC-1155) | 0x6B45726A63587dd419C66B0f7581815aeeAdf5cc | contracts/DotBotsItems.sol |
 
 - Verified: https://bscscan.com/address/0x4123F0f5ca048780C0c91aBC0c7ac12c77a0bF69#code
 - Verified: https://bscscan.com/address/0x8F9ca488C7684CDc96D8499ca73479Dd72EA9Ac3#code
+- Verified: https://bscscan.com/address/0x6B45726A63587dd419C66B0f7581815aeeAdf5cc#code
+- Items v1.5 compiler: solc v0.8.37+commit.f401782d, optimizer on, 200 runs, via-IR, EVM osaka.
+- Older Items v1.4.1 at 0x1d85B71259e24A9132a7f492cC99a9d124272f78 is paused and replaced by Items v1.5. Do not use it.
 - Compiler: solc v0.8.37+commit.f401782d, optimizer on, 200 runs.
 - Agent ID registry read by dotBots: 0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F (view calls only).
 
@@ -24,7 +28,7 @@ The files in this repo are byte-identical to the source verified on BscScan and 
 
 ## Owner and permissions
 
-Owner of both contracts: Safe multisig 0xA9c76FeEcdA249BbE14d3a330a3739821f69d910 (2 of 3 signers). Ownership changes use a two-step transfer.
+Owner of all three contracts: Safe multisig 0xA9c76FeEcdA249BbE14d3a330a3739821f69d910 (2 of 3 signers). Ownership changes use a two-step transfer.
 
 Safe multisig (the owner):
 
@@ -62,6 +66,35 @@ Market v2:
 - The owner can never move a listed bot or touch BNB held for buyers and sellers. No proxy.
 - renounceOwnership is disabled on Market v2.
 
+Items v1.5 (in-game items, ERC-1155):
+
+| Function | Who | What it can do |
+|---|---|---|
+| createItem | Owner | Add a new item id with a fixed max supply (hard cap 1,000,000 per id); supply can never change later |
+| setItemURI | Owner | Fix an item's metadata link, only until the first one of that id exists; then frozen |
+| setMinter | Owner | Set or remove the game server key allowed to mint rewards (currently none set) |
+| setDailyMintCap | Owner | Daily limit for the minter across all ids, at most 10,000 (constant) |
+| mint | Minter only | Mint reward items within each id's max supply and the daily cap; never sale-only ids |
+| setSalePrice | Owner | USD price of an item in the team's primary sale, at most $1,000 per item (constant); 0 takes it off sale |
+| setSaleWindow | Owner | Start and end time of an item's sale; a closed window never reopens |
+| setPayToken | Owner | Allow or remove a USD stablecoin for payment |
+| setMaxPriceAge | Owner | How old the Chainlink BNB/USD price may be, between 60 seconds and 1 day (constants) |
+| allowSale / setSaleOnly / setUseOnly | Owner | One-way flags for how an id may be created or used; set before any of that id exists where the source says so |
+| lockFusion / banFusion | Owner | One-way: exclude an id from fusion |
+| setRecipe / setFuseFee | Owner | Fusion recipe and fee, fee at most $10 (constant) |
+| setUsable | Owner | Turn on or off whether holders can use (burn) an id |
+| pause / unpause | Owner | Stop sales, mint, fusion, use, new listings, price changes and buying; cancel and withdraw always work |
+| setFee | Owner | Item market fee, at most 5% (constant) |
+| setFeeRecipient | Owner | Change who receives sale and fee payments |
+| migrateMint / closeMigration | Owner | One-time re-issue of v1.4.1 balances 1:1; closed for good on chain, so it can no longer be called |
+| transferOwnership | Owner | Two-step ownership transfer |
+| withdraw | Anyone | Pull your own payment that could not be sent automatically |
+
+- The Chainlink price feed and the Agent ID registry are fixed at deploy and cannot be changed.
+- The Agent ID registry is only read by a view function (hasAgentId); Items v1.5 has no Agent ID check on buying, selling or using items.
+- The owner cannot move holders' items or items listed by sellers. No proxy, no upgrade.
+- renounceOwnership is disabled on Items v1.5.
+
 ## Payments
 
 Mint payments are split by fixed constants in the contract source, which no one can change after deployment. dotBots pays no yield, dividend or return of any kind. Nothing here is investment advice.
@@ -72,6 +105,6 @@ The official dotBots site always mints with referrer = 0x0, so it does not use t
 
 ## Risk warning
 
-NFTs and crypto are risky. Prices can go to zero. Every transaction is signed in your own wallet; check it before you confirm. dotBots never asks for your seed phrase, private key or a QR pairing.
+NFTs, in-game items and crypto are risky. Prices can go to zero. Every transaction is signed in your own wallet; check it before you confirm. dotBots never asks for your seed phrase, private key or a QR pairing.
 
 dotBots is an independent project built on BNB Chain. It is not run or endorsed by Binance or BNB Chain.
