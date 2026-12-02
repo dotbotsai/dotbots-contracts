@@ -19,6 +19,7 @@ The files in this repo are byte-identical to the source verified on BscScan and 
 - Older Items v1.4.1 at 0x1d85B71259e24A9132a7f492cC99a9d124272f78 is paused and replaced by Items v1.5. Do not use it.
 - Compiler: solc v0.8.37+commit.f401782d, optimizer on, 200 runs.
 - Agent ID registry read by dotBots: 0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F (view calls only).
+- Earlier test versions (minting closed, not part of this submission): v1 0x365d95E25384e3AAA5E07aee32eC15C59213f41e, v2 0x91591bE77FEAB8e961ae26f5d0F2Efd93177595F, V3.0 0x2df728fF596DAE50A7Fd3f367E7BaA460fF444E2, V3.1 0x2262f8c1E5Ff5d808084c74db41d349Af094f9EF. The live dotBots NFT contract is V3.2 0x4123F0f5ca048780C0c91aBC0c7ac12c77a0bF69, owned by the team's 2-of-3 Safe.
 
 ## Supply
 
