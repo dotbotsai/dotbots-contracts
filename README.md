@@ -21,6 +21,15 @@ The files in this repo are byte-identical to the source verified on BscScan and 
 - Agent ID registry read by dotBots: 0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F (view calls only).
 - Earlier test versions (minting closed, not part of this submission): v1 0x365d95E25384e3AAA5E07aee32eC15C59213f41e, v2 0x91591bE77FEAB8e961ae26f5d0F2Efd93177595F, V3.0 0x2df728fF596DAE50A7Fd3f367E7BaA460fF444E2, V3.1 0x2262f8c1E5Ff5d808084c74db41d349Af094f9EF. The live dotBots NFT contract is V3.2 0x4123F0f5ca048780C0c91aBC0c7ac12c77a0bF69, owned by the team's 2-of-3 Safe.
 
+## Live event: Genesis Clash
+
+- First mainnet event of the dotBots League on BNB Chain, 2026-11-30 16:00 UTC to 2026-12-07 16:00 UTC.
+- Prize pool 500 USDT: 1st 300, 2nd 100, 3rd 50, plus 50 for the best post about dotBots.
+- To receive a prize, a bot must have a .ai name (Agent ID) bound to it on-chain, and the player must link X in game (more than 200 followers) and follow @dotBots_ai. Bots without a .ai name stay ranked but get no prize.
+- Final board read at 2026-12-07 16:07 UTC. Winners announced 2026-12-08: https://x.com/dotBots_ai/status/2130111348025807293
+- Prizes are sent in USDT from the team Safe within 7 business days of the announcement.
+- Play: https://play.dotbots.app/play
+
 ## Supply
 
 - Max supply 2,222: 2,122 public + 100 team reserve (constants).
